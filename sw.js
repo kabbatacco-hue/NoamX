@@ -16,6 +16,8 @@ self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
+  // אתר המותג בתיקייה site/ אינו חלק מהאפליקציה: לא מטפלים בו ולא שומרים אותו במקום דף האפליקציה
+  if (url.origin === self.location.origin && url.pathname.includes("/site/")) return;
   // דפים: קודם רשת (כדי לקבל עדכונים), ובלי אינטרנט – מהמטמון
   if (req.mode === "navigate") {
     e.respondWith(
