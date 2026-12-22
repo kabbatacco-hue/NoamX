@@ -26,7 +26,7 @@
 :root{color-scheme:dark;--bg:#0A0F1C;--card:#131B2E;--line:#1E2A45;--brand:#00E5FF;--gold:#FFD700;--mint:#00E676;--coral:#FF5E5B;--ink:#F0F6FF;--muted:#94A3C4;--glow:0 0 18px rgb(0 229 255/.45)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:120px}
+html{scroll-behavior:smooth;scroll-padding-top:156px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Heebo","Rubik",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 a{color:inherit}
 h1,h2,h3,p{margin:0}
@@ -290,6 +290,16 @@ footer{border-top:1px solid var(--line);padding:26px 0 36px;color:var(--muted);f
 .cf{position:fixed;top:0;left:0;width:9px;height:14px;border-radius:2px;pointer-events:none;z-index:90}
 .spark{position:fixed;pointer-events:none;z-index:90;font-weight:900;color:var(--brand);text-shadow:0 0 10px var(--brand);direction:ltr}
 
+
+/* ===== באנר גרסת הרצה ===== */
+.beta{background:repeating-linear-gradient(-45deg,var(--gold) 0 14px,#f5cc00 14px 28px);color:#0A0F1C;font-size:14px;font-weight:800;line-height:1.35}
+.beta .wrap{display:flex;align-items:center;justify-content:center;gap:10px;min-height:36px;padding-block:4px}
+.beta p{margin:0;text-align:center}
+.beta b{background:#0A0F1C;color:var(--gold);border-radius:6px;padding:1px 7px;margin-inline-end:6px;font-weight:900}
+.beta button{flex:none;width:32px;height:32px;border:0;border-radius:50%;background:rgb(10 15 28/.12);color:#0A0F1C;font-size:18px;font-weight:900;line-height:1;cursor:pointer}
+.beta button:hover{background:rgb(10 15 28/.22)}
+.beta button:focus-visible{outline:3px solid #0A0F1C;outline-offset:2px}
+.legal{max-width:760px;font-size:13px;line-height:1.6;color:var(--muted);margin-top:14px;flex-basis:100%}
 /* ===== אפקטים: הייטק וסייבר ===== */
 header::after{content:"";position:absolute;inset-inline:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--brand),transparent) no-repeat;background-size:40% 100%;animation:hl 6s linear infinite}
 @keyframes hl{from{background-position:-60% 0}to{background-position:160% 0}}
@@ -345,6 +355,9 @@ html.js .rv.in{opacity:1;transform:none}
 <body>
 
 <header>
+  <div class="beta" id="beta" role="note" aria-label="גרסת הרצה">
+    <div class="wrap"><p><b>בטא</b>גרסת הרצה: NoamX בפיתוח ובשיפור מתמיד, וייתכנו תקלות.</p><button id="beta-x" aria-label="סגירת ההודעה">×</button></div>
+  </div>
   <div class="wrap top">
     <a class="logo" href="#top" aria-label="NoamX, חזרה למעלה"><b>Noam</b><i class="x">X</i></a>
     <div class="hbtns">
@@ -546,6 +559,7 @@ html.js .rv.in{opacity:1;transform:none}
     <span class="logo"><b>Noam</b><i class="x">X</i></span>
     <span>מוצאים את ה-<span class="ltr">X</span>. שוברים את השיא.</span>
     <span>האתר לא אוסף מידע, בלי עוגיות ובלי מעקב.</span>
+    <p class="legal">NoamX נמצאת בשלב הרצה (בטא) ומוצעת כמו שהיא. התרגול נבנה לפי תוכנית הלימודים של משרד החינוך, אבל ייתכנו בו טעויות ותקלות, והוא לא מחליף מורה, בית ספר או חומרי לימוד רשמיים. NoamX אינה גוף רשמי של משרד החינוך.</p>
   </div>
 </footer>
 

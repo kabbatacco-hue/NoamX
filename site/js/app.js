@@ -4,6 +4,13 @@ document.documentElement.classList.add("js");
 const APP = "https://kabbatacco-hue.github.io/NoamX/";
 const $ = (id) => document.getElementById(id);
 
+/* באנר גרסת הרצה: אפשר לסגור, והוא חוזר בביקור הבא */
+try { if (sessionStorage.getItem("noamx-beta-closed") === "1") $("beta").hidden = true; } catch {}
+$("beta-x").addEventListener("click", () => {
+  $("beta").hidden = true;
+  try { sessionStorage.setItem("noamx-beta-closed", "1"); } catch {}
+});
+
 /* ===== צלילים (נוצרים בדפדפן, בלי קבצים) ===== */
 const RM0 = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let actx = null, muted = false, gest = false;
