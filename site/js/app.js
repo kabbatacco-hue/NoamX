@@ -1,7 +1,7 @@
 /* NoamX – אתר המותג. כל הקוד רץ בדפדפן בלבד: אין שרת, אין עוגיות ואין מעקב. */
 document.documentElement.classList.add("js");
 {
-const APP = "https://kabbatacco-hue.github.io/NoamX/";
+const APP = new URL("../", location.href).href; // כתובת האפליקציה, גם בכתובת הישנה וגם בדומיין
 const $ = (id) => document.getElementById(id);
 
 /* באנר גרסת הרצה: אפשר לסגור, והוא חוזר בביקור הבא */
