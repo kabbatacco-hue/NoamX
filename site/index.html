@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://cloudflareinsights.com; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://cloudflareinsights.com; media-src 'none'; object-src 'none'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>NoamX – מוצאים את ה-X</title>
 <meta name="claude:search" content="אתר המותג של NoamX, אפליקציית תרגול מתמטיקה בעברית מכיתה א' ועד הבגרות בכיתה י"ב. אפשר לנסות שאלות לדוגמה בתוך טלפון מדומה, לבחור כיתה ולראות את עולמות התרגול שלה, לקרוא איך מתקינים באנדרואיד ובאייפון ולפתוח את האפליקציה. עיצוב כהה בכחול לילה עם ציאן זוהר וזהב, כמו מסך נחיתה של אפליקציה או משחק.">
@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="a11y/a11y.css">
 <script src="a11y/a11y.js" data-statement="../accessibility.html"></script>
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
 <style>
 /* הגופן Heebo (רישיון OFL, ראו fonts/OFL.txt) שמור בתוך האתר, בלי טעינה מ-Google */
 @font-face{font-family:Heebo;font-style:normal;font-display:swap;font-weight:400;src:url(fonts/heebo-hebrew-400-normal.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
@@ -159,6 +160,49 @@ section{padding:64px 0}
 .step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--gold);color:var(--bg);font-weight:900;font-size:18px;margin-bottom:12px;box-shadow:0 0 16px rgb(255 215 0/.35)}
 .step h3{font-size:18px;font-weight:800}
 .step p{color:var(--muted);font-size:15px;margin-top:4px}
+
+
+/* כפתורי הורדה */
+.dlw{margin-top:18px}
+.dls{display:flex;flex-wrap:wrap;gap:10px}
+.dl{flex:1 1 170px;display:inline-flex;align-items:center;gap:12px;min-height:60px;padding:8px 16px;border-radius:16px;border:1px solid rgb(0 229 255/.45);background:linear-gradient(160deg,#0f1a30,#070b16);color:var(--ink);cursor:pointer;font:inherit;text-align:start;box-shadow:inset 0 1px 0 rgb(255 255 255/.08),0 0 0 0 rgb(0 229 255/0);transition:transform .12s,border-color .15s,box-shadow .2s}
+.dl:hover{border-color:var(--brand);box-shadow:inset 0 1px 0 rgb(255 255 255/.08),0 0 18px rgb(0 229 255/.3)}
+.dl:active{transform:scale(.97)}
+.dl:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.dl svg.lucide{width:30px;height:30px;color:var(--brand)}
+.dl span{display:flex;flex-direction:column;line-height:1.15}
+.dl small{font-size:12px;font-weight:600;color:var(--muted)}
+.dl b{font-size:19px;font-weight:900}
+.dl.me{border-color:var(--gold);box-shadow:inset 0 1px 0 rgb(255 255 255/.08),0 0 18px rgb(255 215 0/.28)}
+.dl.me svg.lucide{color:var(--gold)}
+.dlnote{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.dlmsg{margin:10px 0 0;font-size:15px;font-weight:700;color:var(--gold);min-height:0}
+.dlmsg:empty{display:none}
+.final .dls{justify-content:center;max-width:460px;margin-inline:auto}
+.final .dlnote,.final .dlmsg{text-align:center}
+#dl-manual{scroll-margin-top:130px}
+/* הנפשה לכפתורי ההורדה (כבויה כשמבקשים פחות תנועה, בהגדרות הטלפון או בתפריט הנגישות) */
+@property --dla{syntax:"<angle>";inherits:false;initial-value:0deg}
+.dl{position:relative;overflow:hidden;isolation:isolate}
+.dl::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from var(--dla),transparent 0 62%,rgb(0 229 255/.9) 80%,#fff 86%,rgb(0 229 255/.9) 92%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:dlspin 3.6s linear infinite;pointer-events:none;z-index:-1}
+.dl.me::before{background:conic-gradient(from var(--dla),transparent 0 62%,rgb(255 215 0/.95) 80%,#fff 86%,rgb(255 215 0/.95) 92%,transparent 100%)}
+.dl::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgb(255 255 255/.22) 50%,transparent 65%);transform:translateX(-130%);animation:shine 4.5s ease-in-out infinite;pointer-events:none}
+.dl[data-dl=ios]::before{animation-delay:-1.8s}
+.dl[data-dl=ios]::after{animation-delay:1.2s}
+.dl svg.lucide{animation:dlring 3.4s ease-in-out infinite;transform-origin:50% 80%}
+.dl[data-dl=ios] svg.lucide{animation-delay:1.7s}
+.dl.me{animation:dlglow 2.4s ease-in-out infinite}
+.dlw.dl-in .dl{animation:dlin .55s cubic-bezier(.2,1.4,.4,1) both}
+.dlw.dl-in .dl.me{animation:dlin .55s cubic-bezier(.2,1.4,.4,1) both,dlglow 2.4s ease-in-out .6s infinite}
+.dlw.dl-in .dl+.dl{animation-delay:.12s}
+.dls .dl.tap.tap{animation:dltap .4s ease-out}
+@keyframes dlspin{to{--dla:360deg}}
+@keyframes dlring{0%,70%,100%{transform:none}76%{transform:translateY(-3px) rotate(-14deg)}82%{transform:translateY(-3px) rotate(11deg)}88%{transform:rotate(-6deg)}94%{transform:rotate(3deg)}}
+@keyframes dlglow{50%{box-shadow:inset 0 1px 0 rgb(255 255 255/.08),0 0 26px rgb(255 215 0/.45)}}
+@keyframes dlin{from{opacity:0;transform:translateY(14px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes dltap{40%{transform:scale(.94)}100%{transform:none}}
+
+#dl-manual.on{color:var(--gold);font-size:15px;font-weight:700}
 
 /* התקנה */
 .install{display:grid;gap:24px;align-items:start;margin-top:28px}
@@ -400,7 +444,14 @@ html.js .rv.in{opacity:1;transform:none}
         <p class="lead">NoamX היא אפליקציית תרגול מתמטיקה בעברית. <strong>שאלות שמתחלפות כל הזמן, הסבר לכל טעות, משחקים ומבחנים</strong>, ומסלול אישי שמכין אותך עד יום המבחן.</p>
         <div class="cta">
           <a class="btn b-brand app-link" href="../" target="_blank" rel="noopener noreferrer"><i data-lucide="play"></i>פתיחת האפליקציה</a>
-          <a class="btn b-gold" href="#install"><i data-lucide="smartphone"></i>התקנה בטלפון</a>
+        </div>
+        <div class="dlw">
+          <div class="dls">
+            <button class="dl" type="button" data-dl="android"><i data-lucide="smartphone"></i><span><small>הורדה חינם</small><b>לאנדרואיד</b></span></button>
+            <button class="dl" type="button" data-dl="ios"><i data-lucide="tablet-smartphone"></i><span><small>הורדה חינם</small><b>לאייפון</b></span></button>
+          </div>
+          <p class="dlnote">בלי חנות אפליקציות. האפליקציה נכנסת למסך הבית ועובדת גם בלי אינטרנט.</p>
+          <p class="dlmsg" role="status" aria-live="polite"></p>
         </div>
         <div class="facts">
           <span><i data-lucide="check"></i>בלי הרשמה</span>
@@ -521,6 +572,14 @@ html.js .rv.in{opacity:1;transform:none}
     <div class="wrap">
       <h2 class="h2" id="h-inst">מתקינים כמו אפליקציה רגילה</h2>
       <p class="sub">בלי חנות אפליקציות. מוסיפים את NoamX למסך הבית, והיא נפתחת במסך מלא ועובדת גם בלי אינטרנט.</p>
+      <div class="dlw dl-inst">
+        <div class="dls">
+          <button class="dl" type="button" data-dl="android"><i data-lucide="smartphone"></i><span><small>הורדה חינם</small><b>לאנדרואיד</b></span></button>
+          <button class="dl" type="button" data-dl="ios"><i data-lucide="tablet-smartphone"></i><span><small>הורדה חינם</small><b>לאייפון</b></span></button>
+        </div>
+        <p class="dlmsg" role="status" aria-live="polite"></p>
+      </div>
+      <p class="dlnote" id="dl-manual" aria-live="polite" style="margin-top:22px">אם לא נפתח חלון התקנה, אפשר להתקין ידנית בכמה צעדים:</p>
       <div class="install">
         <div>
           <div class="tabs" role="tablist" aria-label="סוג הטלפון">
@@ -563,7 +622,14 @@ html.js .rv.in{opacity:1;transform:none}
       <p class="sub" style="margin-inline:auto">פותחים, בוחרים כיתה, ומתחילים לשבור שיאים.</p>
       <div class="cta">
         <a class="btn b-brand app-link" href="../" target="_blank" rel="noopener noreferrer"><i data-lucide="play"></i>פתיחת האפליקציה</a>
-        <a class="btn b-gold" href="#install"><i data-lucide="download"></i>איך מתקינים</a>
+      </div>
+      <div class="dlw">
+        <div class="dls">
+          <button class="dl" type="button" data-dl="android"><i data-lucide="smartphone"></i><span><small>הורדה חינם</small><b>לאנדרואיד</b></span></button>
+          <button class="dl" type="button" data-dl="ios"><i data-lucide="tablet-smartphone"></i><span><small>הורדה חינם</small><b>לאייפון</b></span></button>
+        </div>
+        <p class="dlnote">בלי חנות אפליקציות. האפליקציה נכנסת למסך הבית ועובדת גם בלי אינטרנט.</p>
+        <p class="dlmsg" role="status" aria-live="polite"></p>
       </div>
     </div>
   </section>

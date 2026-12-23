@@ -105,7 +105,7 @@ $("mute").addEventListener("click", () => {
 
 /* צליל לכל לחיצה */
 document.addEventListener("click", (e) => {
-  const t = e.target.closest(".btn,.tab,.clip,.cbtn,.nav a,summary,.logo,.chip");
+  const t = e.target.closest(".btn,.dl,.tab,.clip,.cbtn,.nav a,summary,.logo,.chip");
   if (!t || t.id === "mute") return;
   if (t.matches(".chip")) sfx("pop", 1 + (+t.dataset.g - 6) * 0.12);
   else if (t.matches("summary")) sfx("pop", t.parentElement.open ? 0.8 : 1.25);
@@ -212,6 +212,71 @@ function drawInstall(os) {
 $("t-android").addEventListener("click", () => drawInstall("android"));
 $("t-ios").addEventListener("click", () => drawInstall("ios"));
 drawInstall(/iphone|ipad|ipod/i.test(navigator.userAgent) ? "ios" : "android");
+
+/* ===== כפתורי הורדה =====
+   NoamX היא אפליקציית רשת: אין קובץ להוריד. בדפדפן שתומך (Chrome באנדרואיד ובמחשב) הכפתור פותח
+   את חלון ההתקנה של הדפדפן עצמו. בשאר המקרים (אייפון, דפדפן בלי חלון התקנה) מוצגים הצעדים הידניים. */
+const UA = navigator.userAgent;
+const IS_IOS = /iphone|ipad|ipod/i.test(UA) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const IS_MOBILE = IS_IOS || /android|mobile/i.test(UA);
+let bip = null;
+let appInstalled = false;
+try { appInstalled = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; } catch { /* ignore */ }
+addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); bip = e; });
+addEventListener("appinstalled", () => { appInstalled = true; bip = null; dlSay(null, "NoamX הותקנה! האייקון מחכה לכם במסך הבית."); });
+// עובד הרקע של האפליקציה, כדי שאחרי התקנה מכאן היא תיפתח גם בלי אינטרנט
+try {
+  if ("serviceWorker" in navigator && window.self === window.top)
+    navigator.serviceWorker.register(new URL("../sw.js", location.href).href).catch(() => {});
+} catch { /* ignore */ }
+document.querySelectorAll(`[data-dl="${IS_IOS ? "ios" : IS_MOBILE ? "android" : "none"}"]`).forEach((b) => b.classList.add("me"));
+
+// כניסה קופצת של הכפתורים כשהם נכנסים למסך
+try {
+  const dlIo = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("dl-in"); dlIo.unobserve(en.target); } }), { threshold: 0.3 });
+  document.querySelectorAll(".dlw").forEach((w) => dlIo.observe(w));
+} catch { document.querySelectorAll(".dlw").forEach((w) => w.classList.add("dl-in")); }
+
+function dlSay(btn, text) {
+  const boxes = btn ? [btn.closest(".dlw").querySelector(".dlmsg")] : document.querySelectorAll(".dlmsg");
+  boxes.forEach((m) => { m.textContent = text; clearTimeout(m._t); m._t = setTimeout(() => { m.textContent = ""; }, 9000); });
+}
+function dlSteps(os, text) {
+  drawInstall(os);
+  const note = $("dl-manual");
+  note._d = note._d || note.textContent;
+  note.textContent = text;
+  note.classList.add("on");
+  clearTimeout(note._t);
+  note._t = setTimeout(() => { note.textContent = note._d; note.classList.remove("on"); }, 15000);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  note.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+}
+document.addEventListener("click", async (e) => {
+  const btn = e.target.closest("[data-dl]");
+  if (!btn) return;
+  const os = btn.dataset.dl;
+  btn.classList.remove("tap"); void btn.offsetWidth; btn.classList.add("tap");
+  setTimeout(() => btn.classList.remove("tap"), 450);
+  if (appInstalled) { dlSay(btn, "NoamX כבר פתוחה כאפליקציה במכשיר הזה."); return; }
+  if (os === "android" && bip) {
+    const ev = bip;
+    bip = null;
+    try {
+      await ev.prompt();
+      const r = await ev.userChoice;
+      dlSay(btn, r.outcome === "accepted" ? "מתקינים את NoamX… בעוד רגע היא תופיע במסך הבית." : "ההתקנה בוטלה. אפשר להתקין גם ידנית, לפי הצעדים למטה.");
+    } catch { dlSteps("android", "אפשר להתקין ידנית בשלושה צעדים:"); }
+    return;
+  }
+  if (os === "ios") {
+    dlSteps("ios", IS_IOS ? "באייפון מתקינים דרך Safari, בשלושה צעדים:" : "באייפון מתקינים דרך Safari. אלה הצעדים:");
+    return;
+  }
+  if (!IS_MOBILE) { dlSteps("android", "פתחו את האתר בטלפון, או העתיקו את הקישור ושלחו אותו לעצמכם. אלה הצעדים באנדרואיד:"); return; }
+  if (IS_IOS) { dlSteps("android", "זה אייפון, אז הצעדים לאייפון נמצאים בלשונית השנייה. אלה הצעדים באנדרואיד:"); return; }
+  dlSteps("android", "הדפדפן הזה לא פתח חלון התקנה. אם NoamX כבר מותקנת, היא במסך הבית. אחרת, אלה הצעדים:");
+});
 
 $("copy").addEventListener("click", async () => {
   const label = $("copy").querySelector("span");
