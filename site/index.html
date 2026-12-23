@@ -132,7 +132,9 @@ section{padding:64px 0}
 .ic svg{width:24px;height:24px}
 .card h3{font-size:19px;font-weight:800}
 .card p{color:var(--muted);margin-top:6px;font-size:15.5px}
-@media(max-width:600px){.grid .card{display:grid;grid-template-columns:auto 1fr;column-gap:14px;padding:16px}.grid .ic{grid-row:span 2;margin:0}.grid .card p{margin-top:2px}}
+.card .more{display:inline-flex;align-items:center;gap:6px;margin-top:10px;min-height:44px;font-weight:800;color:var(--brand);text-decoration:none}.card .more:hover{text-decoration:underline}.card .more:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:8px}
+.feat-new{border-color:rgb(0 229 255/.45)}
+@media(max-width:600px){.grid .card{display:grid;grid-template-columns:auto 1fr;column-gap:14px;padding:16px}.grid .ic{grid-row:span 2;margin:0}.grid .card p{margin-top:2px}.grid .card .more{grid-column:2}}
 
 /* כיתות */
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
@@ -544,6 +546,7 @@ html.js .rv.in{opacity:1;transform:none}
       <div class="faq">
         <details><summary>צריך להירשם או לפתוח חשבון?</summary><p>לא. נכנסים, בוחרים כיתה ומתחילים לתרגל. ההתקדמות נשמרת בטלפון עצמו, ולכן אם מחליפים מכשיר או מוחקים את נתוני הדפדפן, מתחילים מההתחלה.</p></details>
         <details><summary>האם זה מתאים למה שלומדים בכיתה?</summary><p>כן. התרגול בכל שכבה בנוי לפי הנושאים של תוכנית הלימודים של משרד החינוך. בתיכון, מכיתה י' ועד י"ב, הוא לפי 3, 4 או 5 יחידות לימוד, ויש גם מבחני בגרות לדוגמה עם פתרון מלא.</p></details>
+        <details><summary>יש משהו גם לסטודנטים?</summary><p>כן. במודול "סטטיסטיקה והסתברות לאקדמיה" יש 30 נושאים מקורסי המבוא באוניברסיטאות ובמכללות, עם הסבר, דף נוסחאות, דוגמאות פתורות ושאלות תרגול. נכנסים אליו מהמסך הראשון של האפליקציה, בלי הרשמה.</p></details>
         <details><summary>מה קורה כשטועים?</summary><p>NoamX מסבירה למה התשובה שבחרת לא נכונה, מראה את הפתרון שלב אחרי שלב, ויכולה גם להקריא את ההסבר בעברית.</p></details>
         <details><summary>זה עובד בלי אינטרנט?</summary><p>כן, אחרי שמתקינים את האפליקציה במסך הבית ופותחים אותה פעם אחת.</p></details>
         <details><summary>מה עם פרטיות?</summary><p>באפליקציה אין חשבונות ואין שרת: השם, ההתקדמות והנקודות נשמרים רק בטלפון עצמו. באתר אין עוגיות ואין מעקב שמזהה אתכם. אנחנו סופרים כניסות באופן אנונימי בלבד (Cloudflare Web Analytics), והאתר זוכר רק אם השתקתם את הצלילים. כל הפרטים נמצאים ב<a href="../privacy.html" style="color:var(--brand)">דף הפרטיות להורים</a>.</p></details>

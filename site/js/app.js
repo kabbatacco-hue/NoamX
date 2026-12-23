@@ -136,9 +136,10 @@ const FEAT = [
   ["file-text", "m", "דף נוסחאות להדפסה", "כל הנוסחאות של השכבה בדף אחד מסודר, מוכן להדפסה."],
   ["trophy", "g", "דרגות, דמות וחנות", "אוספים נקודות, עולים בדרגה וקונים לדמות פריטים וערכות צבע."],
   ["share-2", "m", "סיכום שבועי להורים", "כרטיס התקדמות קצר, מוכן להעתקה ולשליחה בווטסאפ."],
+  ["sigma", "", "סטטיסטיקה והסתברות לסטודנטים", "מודול לקורסי המבוא באוניברסיטאות ובמכללות: 30 נושאים, 150 שאלות תרגול, 60 דוגמאות פתורות ודף נוסחאות לכל פרק. בלי הרשמה.", "../#academic", "לפתיחת המודול"],
 ];
-$("feat").innerHTML = FEAT.map(([ic, c, t, d]) =>
-  `<div class="card fx"><div class="ic ${c}"><i data-lucide="${ic}"></i></div><h3>${t}</h3><p>${d}</p></div>`).join("");
+$("feat").innerHTML = FEAT.map(([ic, c, t, d, href, cta]) =>
+  `<div class="card fx${href ? " feat-new" : ""}"><div class="ic ${c}"><i data-lucide="${ic}"></i></div><h3>${t}</h3><p>${d}</p>${href ? `<a class="more" href="${href}">${cta} <span aria-hidden="true">←</span></a>` : ""}</div>`).join("");
 
 /* ===== כיתות ===== */
 const GRADES = [
