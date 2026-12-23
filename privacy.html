@@ -2,14 +2,18 @@
 <html lang="he" dir="rtl">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'" />
     <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>NoamX – פרטיות להורים (גרסת הרצה)</title>
     <link rel="stylesheet" href="./fonts/heebo.css" />
+    <link rel="stylesheet" href="./a11y/a11y.css" />
+    <script src="./a11y/a11y.js"></script>
     <style>
       body { margin: 0; background: #0a0f1c; color: #e6edf7; font-family: Heebo, system-ui, sans-serif; line-height: 1.75; }
-      main { max-width: 680px; margin: 0 auto; padding: 24px 18px 48px; }
+      main { max-width: 680px; margin: 0 auto; padding: 24px 18px 96px; }
+      nav.links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+      nav.links a { display: inline-block; min-height: 32px; }
       h1 { font-size: 1.6rem; margin: 0 0 4px; }
       h2 { font-size: 1.1rem; margin: 24px 0 6px; color: #00e5ff; }
       p, li { color: #c3cddb; }
@@ -17,13 +21,16 @@
       .card { background: #121a2b; border: 1px solid #22304a; border-radius: 16px; padding: 14px 16px; margin-top: 12px; }
       a { color: #00e5ff; }
       .x { color: #00e5ff; }
-      .small { font-size: 0.85rem; color: #8a97ab; }
+      .small { font-size: 0.9rem; color: #9aa8bd; }
+      .skip { position: absolute; right: 12px; top: -60px; background: #ffd700; color: #000; padding: 8px 14px; border-radius: 10px; font-weight: 700; }
+      .skip:focus { top: 12px; }
     </style>
   </head>
-  <body>
-    <main>
+  <body class="nx-static">
+    <a class="skip" href="#content">דילוג לתוכן</a>
+    <main id="content" tabindex="-1">
       <h1>Noam<span class="x">X</span> – פרטיות להורים</h1>
-      <p class="small">עודכן ב-22 בדצמבר 2026</p>
+      <p class="small">עודכן ב-23 בדצמבר 2026</p>
 
       <div class="card" style="border-color:#7a5f12;background:#1d1a0e">
         <p><b>גרסת הרצה (בטא):</b> NoamX עדיין בפיתוח. השאלות, התשובות וההסברים נבדקו, אבל עדיין יכולות להיות בהם טעויות. התכנים נבנו לפי נושאי תוכנית הלימודים, ולא עברו אישור רשמי של משרד החינוך. האפליקציה עוזרת לתרגל, ולא מחליפה מורה או את חומרי הלימוד של בית הספר.</p>
@@ -39,7 +46,7 @@
         <li>הכינוי שהילד בחר והדמות שעיצב, כולל תמונה אם העלה (התמונה מוקטנת ונשמרת רק במכשיר).</li>
         <li>השכבה, ההקבצה או מספר היחידות.</li>
         <li>ההתקדמות: נקודות, רצף ימים, תוצאות תרגול ומבחנים, יעד מבחן אם הוגדר.</li>
-        <li>הגדרות כמו צלילים וערכת צבעים.</li>
+        <li>הגדרות כמו צלילים, ערכת צבעים והגדרות נגישות.</li>
       </ul>
 
       <h2>מה לא נאסף</h2>
@@ -68,7 +75,12 @@
         <li>אפשר גם למחוק את נתוני האתר בהגדרות הדפדפן, או להסיר את האפליקציה מהטלפון.</li>
       </ul>
 
-      <p style="margin-top: 28px"><a href="./">חזרה ל-NoamX</a></p>
+      <nav class="links" aria-label="דפי מידע">
+        <a href="./">חזרה ל-NoamX</a>
+        <a href="./privacy.html">פרטיות להורים</a>
+        <a href="./terms.html">תנאי שימוש</a>
+        <a href="./accessibility.html">הצהרת נגישות</a>
+      </nav>
     </main>
   </body>
 </html>

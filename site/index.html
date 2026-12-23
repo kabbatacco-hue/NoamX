@@ -10,6 +10,8 @@
 <meta name="description" content="NoamX: תרגול מתמטיקה מכיתה ו' ועד הבגרות בכיתה י'. הסבר לכל טעות, משחקים, מבחנים ומסלול אישי עד יום המבחן.">
 <meta name="theme-color" content="#0A0F1C">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="stylesheet" href="a11y/a11y.css">
+<script src="a11y/a11y.js" data-statement="../accessibility.html"></script>
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
 /* הגופן Heebo (רישיון OFL, ראו fonts/OFL.txt) שמור בתוך האתר, בלי טעינה מ-Google */
@@ -87,7 +89,15 @@ header{position:sticky;top:0;z-index:50;background:rgb(10 15 28/.86);backdrop-fi
 .prog{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;width:33%;border-radius:9px;background:var(--brand);transition:width .4s}
 .qcard{border-radius:24px;border:1px solid var(--line);background:var(--card);padding:16px}
 .qcard small{display:block;color:var(--muted);font-size:13px;font-weight:700}
-.qcard h3{font-size:18px;font-weight:800;margin-top:4px}
+.qcard h2{font-size:18px;font-weight:800;margin-top:4px}
+/* נגישות: האתר בנוי בפיקסלים, ולכן הגדלת הטקסט נעשית בהגדלת כל הדף */
+html[data-a11y-text]{font-size:100%!important}
+html[data-a11y-text="1"] body{zoom:1.12}
+html[data-a11y-text="2"] body{zoom:1.25}
+html[data-a11y-text="3"] body{zoom:1.4}
+html.a11y-nomotion #net{display:none}
+html.a11y-contrast{--bg:#000;--card:#000;--line:#fff;--ink:#fff;--muted:#ebebeb}
+.foot .flinks a{display:inline-block;min-height:32px;margin-inline-end:14px}
 .eq{margin-top:12px;text-align:center;font-size:24px;font-weight:800;padding:10px;border-radius:16px;background:rgb(10 15 28/.6);border:1px solid var(--line)}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .opt{min-height:52px;border-radius:16px;border:1px solid var(--line);background:rgb(19 27 46/.9);font-weight:800;font-size:17px;cursor:pointer;transition:border-color .15s,background .15s}
@@ -408,7 +418,7 @@ html.js .rv.in{opacity:1;transform:none}
               <div class="prog" aria-hidden="true"><i id="d-prog"></i></div>
               <div class="qcard">
                 <small id="d-topic">משוואות</small>
-                <h3 id="d-q">פתרו את המשוואה</h3>
+                <h2 id="d-q">פתרו את המשוואה</h2>
                 <div class="eq"><span class="ltr" id="d-eq">2x + 6 = 14</span></div>
               </div>
               <div class="opts" id="d-opts"></div>
@@ -514,7 +524,7 @@ html.js .rv.in{opacity:1;transform:none}
             <button class="tab" role="tab" id="t-android" aria-controls="p-install" aria-selected="true"><i data-lucide="smartphone"></i>אנדרואיד</button>
             <button class="tab" role="tab" id="t-ios" aria-controls="p-install" aria-selected="false"><i data-lucide="tablet-smartphone"></i>אייפון</button>
           </div>
-          <ol class="ilist" id="p-install" role="tabpanel"></ol>
+          <div id="p-install" role="tabpanel"><ol class="ilist" id="p-install-list"></ol></div>
         </div>
         <div class="ibox hud">
           <img src="icons/icon-192.png" alt="האייקון של NoamX" width="72" height="72">
@@ -559,7 +569,8 @@ html.js .rv.in{opacity:1;transform:none}
   <div class="wrap foot">
     <span class="logo"><b>Noam</b><i class="x">X</i></span>
     <span>מוצאים את ה-<span class="ltr">X</span>. שוברים את השיא.</span>
-    <span>האתר לא אוסף מידע, בלי עוגיות ובלי מעקב. <a href="../privacy.html">פרטיות להורים</a></span>
+    <span>האתר לא אוסף מידע, בלי עוגיות ובלי מעקב.</span>
+    <nav class="flinks" aria-label="דפי מידע"><a href="../privacy.html">פרטיות להורים</a><a href="../terms.html">תנאי שימוש</a><a href="../accessibility.html">הצהרת נגישות</a></nav>
     <p class="legal">NoamX נמצאת בשלב הרצה (בטא) ומוצעת כמו שהיא. התרגול נבנה לפי תוכנית הלימודים של משרד החינוך, אבל ייתכנו בו טעויות ותקלות, והוא לא מחליף מורה, בית ספר או חומרי לימוד רשמיים. NoamX אינה גוף רשמי של משרד החינוך.</p>
   </div>
 </footer>

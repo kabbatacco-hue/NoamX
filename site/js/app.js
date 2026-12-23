@@ -12,7 +12,7 @@ $("beta-x").addEventListener("click", () => {
 });
 
 /* ===== צלילים (נוצרים בדפדפן, בלי קבצים) ===== */
-const RM0 = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const RM0 = matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("a11y-nomotion");
 let actx = null, muted = false, gest = false;
 try { muted = localStorage.getItem("noamx-site-muted") === "1"; } catch {}
 addEventListener("pointerdown", () => { gest = true; }, { capture: true, once: true });
@@ -190,7 +190,7 @@ function drawInstall(os) {
   $("t-android").setAttribute("aria-selected", os === "android");
   $("t-ios").setAttribute("aria-selected", os === "ios");
   $("p-install").setAttribute("aria-labelledby", os === "ios" ? "t-ios" : "t-android");
-  $("p-install").innerHTML = INSTALL[os].map((s, i) => `<li><span class="n">${i + 1}</span><p>${s}</p></li>`).join("");
+  $("p-install-list").innerHTML = INSTALL[os].map((s, i) => `<li><span class="n">${i + 1}</span><p>${s}</p></li>`).join("");
 }
 $("t-android").addEventListener("click", () => drawInstall("android"));
 $("t-ios").addEventListener("click", () => drawInstall("ios"));
@@ -260,7 +260,7 @@ $("d-next").addEventListener("click", () => { qi = (qi + 1) % QS.length; drawQ()
 drawQ();
 
 
-const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("a11y-nomotion");
 
 /* ===== רשת נוסחאות זוהרת ברקע ===== */
 {
