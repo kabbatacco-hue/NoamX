@@ -5,11 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://cloudflareinsights.com; media-src 'none'; object-src 'none'; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>NoamX – מוצאים את ה-X</title>
-<meta name="claude:search" content="אתר המותג של NoamX, אפליקציית תרגול מתמטיקה בעברית מכיתה א' ועד הבגרות בכיתה י"ב. אפשר לנסות שאלות לדוגמה בתוך טלפון מדומה, לבחור כיתה ולראות את עולמות התרגול שלה, לקרוא איך מתקינים באנדרואיד ובאייפון ולפתוח את האפליקציה. עיצוב כהה בכחול לילה עם ציאן זוהר וזהב, כמו מסך נחיתה של אפליקציה או משחק.">
-<meta name="description" content="NoamX: תרגול מתמטיקה מכיתה א' ועד הבגרות בכיתה י"ב. הסבר לכל טעות, משחקים, מבחנים ומסלול אישי עד יום המבחן.">
+<title>לימוד מתמטיקה בחינם, מכיתה א' ועד הבגרות | NoamX</title>
+<meta name="claude:search" content="אתר המותג של NoamX, אפליקציית תרגול מתמטיקה בעברית מכיתה א' ועד הבגרות בכיתה י&quot;ב. אפשר לנסות שאלות לדוגמה בתוך טלפון מדומה, לבחור כיתה ולראות את עולמות התרגול שלה, לקרוא איך מתקינים באנדרואיד ובאייפון ולפתוח את האפליקציה. עיצוב כהה בכחול לילה עם ציאן זוהר וזהב, כמו מסך נחיתה של אפליקציה או משחק.">
+<meta name="description" content="לימוד מתמטיקה בעברית לכל כיתה: תרגול לפי תוכנית הלימודים, הסבר לכל טעות, משחקים ומבחני בגרות לדוגמה ל-3, 4 ו-5 יחידות. NoamX חינמית, בלי הרשמה, ופועלת בטלפון ובמחשב.">
+<link rel="canonical" href="https://noam-x.com/site/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://noam-x.com/site/">
+<meta property="og:site_name" content="NoamX">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="לימוד מתמטיקה בחינם, מכיתה א' ועד הבגרות">
+<meta property="og:description" content="לימוד מתמטיקה בעברית לכל כיתה: תרגול לפי תוכנית הלימודים, הסבר לכל טעות, משחקים ומבחני בגרות לדוגמה ל-3, 4 ו-5 יחידות. NoamX חינמית, בלי הרשמה, ופועלת בטלפון ובמחשב.">
+<meta property="og:image" content="https://noam-x.com/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NoamX, תרגול מתמטיקה מכיתה א' ועד הבגרות">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0A0F1C">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="stylesheet" href="a11y/a11y.css">
 <script src="a11y/a11y.js" data-statement="../accessibility.html"></script>
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -69,7 +82,8 @@ header{position:sticky;top:0;z-index:50;background:rgb(10 15 28/.86);backdrop-fi
   linear-gradient(90deg,rgb(0 229 255/.06) 1px,transparent 1px) 0 0/32px 32px,var(--bg)}
 .hero-in{display:grid;gap:36px;align-items:center}
 .badge{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--gold);border:1px solid rgb(255 215 0/.4);background:rgb(255 215 0/.08);padding:6px 12px;border-radius:999px}
-.hero h1{font-size:clamp(38px,9vw,60px);line-height:1.05;font-weight:900;margin:16px 0 14px;letter-spacing:-.01em}
+.hero h1{font-size:clamp(18px,5.3vw,32px);line-height:1.3;font-weight:800;color:var(--gold)}
+.hero .slogan{font-size:clamp(38px,9vw,60px);line-height:1.05;font-weight:900;margin:16px 0 14px;letter-spacing:-.01em}
 .hero .lead{font-size:18px;color:var(--muted);max-width:34em}
 .hero .lead strong{color:var(--ink)}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
@@ -407,6 +421,19 @@ html.js .rv.in{opacity:1;transform:none}
   .nav{justify-content:center}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}html.js .rv{opacity:1;transform:none}}
+/* לימוד מתמטיקה */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.lh{font-size:clamp(21px,4.5vw,26px);font-weight:800;margin-top:36px}
+.learn-steps{margin:14px 0 0;padding-inline-start:26px;display:grid;gap:12px;max-width:46em;color:var(--muted);line-height:1.65}
+.learn-steps b{color:var(--ink)}
+.learn-steps li::marker{color:var(--gold);font-weight:800}
+.topics ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.topics li{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:10px 16px 14px}
+.topics h4{margin:0;font-size:17px;font-weight:800}.topics h4 a,.lk a{display:inline-flex;align-items:center;min-height:44px;color:var(--brand);font-weight:800;text-underline-offset:4px}.lk a{margin-inline-end:14px}
+.topics li p{padding:0;margin-top:2px;font-size:15px;color:var(--muted)}
+#learn{border-bottom:1px solid var(--line)}
+#learn .card{align-content:start}
+@media(max-width:600px){#learn .grid .card{display:block}}
 </style>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"573f3445696249789cde2e95cdcfb702"}'></script>
 </head>
@@ -427,6 +454,7 @@ html.js .rv.in{opacity:1;transform:none}
     <a href="#try">לנסות שאלה</a>
     <a href="#videos">סרטונים</a>
     <a href="#features">מה יש בפנים</a>
+    <a href="#learn">מה לומדים</a>
     <a href="#grades">כיתות</a>
     <a href="#how">איך מתחילים</a>
     <a href="#install">התקנה</a>
@@ -439,9 +467,9 @@ html.js .rv.in{opacity:1;transform:none}
     <canvas id="net" aria-hidden="true"></canvas>
     <div class="wrap hero-in">
       <div>
-        <span class="badge"><i data-lucide="graduation-cap"></i>מכיתה א' ועד הבגרות בכיתה י"ב</span>
-        <h1 id="h-hero" aria-label="מוצאים את ה-X. שוברים את השיא."><span aria-hidden="true"><span data-scr>מוצאים את ה-</span><span class="x ltr glitch glitch-tap" data-t="X" id="bigx">X</span>.<br><span data-scr>שוברים את השיא.</span></span></h1>
-        <p class="lead">NoamX היא אפליקציית תרגול מתמטיקה בעברית. <strong>שאלות שמתחלפות כל הזמן, הסבר לכל טעות, משחקים ומבחנים</strong>, ומסלול אישי שמכין אותך עד יום המבחן.</p>
+        <h1 id="h-hero">לימוד מתמטיקה מכיתה א' ועד הבגרות</h1>
+        <p class="slogan"><span class="vh">מוצאים את ה-X. שוברים את השיא.</span><span aria-hidden="true"><span data-scr>מוצאים את ה-</span><span class="x ltr glitch glitch-tap" data-t="X" id="bigx">X</span>.<br><span data-scr>שוברים את השיא.</span></span></p>
+        <p class="lead">NoamX היא אפליקציה חינמית בעברית ללימוד ולתרגול מתמטיקה. <strong>שאלות שמתחלפות כל הזמן, הסבר לכל טעות, משחקים ומבחנים</strong>, ומסלול אישי שמכין אותך עד יום המבחן.</p>
         <div class="cta">
           <a class="btn b-brand app-link" href="../" target="_blank" rel="noopener noreferrer"><i data-lucide="play"></i>פתיחת האפליקציה</a>
         </div>
@@ -546,6 +574,44 @@ html.js .rv.in{opacity:1;transform:none}
     </div>
   </section>
 
+  <section id="learn" aria-labelledby="h-learn">
+    <div class="wrap">
+      <h2 class="h2" id="h-learn">לימוד מתמטיקה, מה לומדים בכל שלב</h2>
+      <p class="sub">כל נושא במתמטיקה נשען על הנושא שלפניו. לכן ב-NoamX מתרגלים לפי כיתה, ואם משהו מכיתה קודמת לא יושב טוב, אפשר לעבור לכיתה הזאת, לתרגל ולחזור.</p>
+      <div class="grid">
+        <div class="card fx"><h3>יסודי, כיתות א' עד ו'</h3><p>ארבע פעולות החשבון, לוח הכפל, שברים, מספרים עשרוניים, אחוזים וגאומטריה. בכיתות א' וב' השאלה גם מוקראת בקול.</p></div>
+        <div class="card fx"><h3>חטיבת ביניים, כיתות ז' עד ט'</h3><p>מספרים מכוונים, משוואות, פונקציה קווית ופונקציה ריבועית, פיתגורס, דמיון והסתברות, לפי הקבצה א', ב' או ג'.</p></div>
+        <div class="card fx"><h3>תיכון והכנה לבגרות</h3><p>3, 4 או 5 יחידות לימוד, ומבחני בגרות לדוגמה עם פתרון מלא ומחוון. את המבחנים האלה כתבנו ל-NoamX, והם לא מבחנים רשמיים של משרד החינוך.</p><p class="lk"><a href="../learn/bagrut-3/">3 יחידות</a> <a href="../learn/bagrut-4/">4 יחידות</a> <a href="../learn/bagrut-5/">5 יחידות</a></p></div>
+        <div class="card fx"><h3>סטודנטים</h3><p>סטטיסטיקה והסתברות לקורסי המבוא: 30 נושאים עם הסבר, דוגמאות פתורות ותרגול.</p><a class="more" href="../learn/statistics/">לדף הסטטיסטיקה <span aria-hidden="true">←</span></a></div>
+      </div>
+      <h3 class="lh">איך לומדים מתמטיקה כך שזה נשאר</h3>
+      <ol class="learn-steps">
+        <li><b>מתרגלים מעט, אבל לעיתים קרובות.</b> כמה שאלות בכל יום עוזרות יותר מערב ארוך לפני המבחן. מי שמגדיר ב-NoamX תאריך מבחן מקבל משימה יומית.</li>
+        <li><b>מנסים לבד לפני שמסתכלים בפתרון.</b> אם נתקעים, פותחים רמז אחד וממשיכים לבד.</li>
+        <li><b>עוצרים על כל טעות.</b> קוראים למה התשובה לא נכונה, ואז פותרים עוד שאלה מאותו סוג עם מספרים אחרים.</li>
+        <li><b>בודקים את עצמכם כמו במבחן.</b> מבחן מסכם או מבחן בגרות לדוגמה מראים מה כבר יושב טוב ומה כדאי לחזק.</li>
+      </ol>
+      <h3 class="lh">דפי לימוד לפי כיתה</h3>
+      <p class="sub">בכל דף יש הסבר לכל נושא, דוגמאות פתורות וקישור לתרגול.</p>
+      <div class="topics">
+        <ul>
+          <li><h4><a href="../learn/kita-1/">כיתה א'</a></h4><p>ספירה, השוואת מספרים, ישר המספרים, עשרות ויחידות. חיבור וחיסור עד 10, עד 20 ועד 100, השלמה לעשר ועשרות שלמות. בעיות מילוליות קצרות, זוגי ואי-זוגי, קפיצות של 2, 5 ו-10. עיגול, משולש, ריבוע ומלבן, השוואת אורכים ומשקלים, ומטבעות.</p></li>
+          <li><h4><a href="../learn/kita-2/">כיתה ב'</a></h4><p>מאות, עשרות ויחידות, השוואת מספרים, ישר המספרים, קפיצות וזוגי ואי-זוגי. חיבור וחיסור עד 100 עם המרה ופריטה, עד 1000 במאות ועשרות, כסף ובעיות מילוליות. קבוצות שוות, לוח הכפל, חילוק לחלוקה שווה, חצי ורבע. שעון וזמן, סנטימטר ומטר, מצולעים וזווית ישרה, דיאגרמת עמודות.</p></li>
+          <li><h4><a href="../learn/kita-3/">כיתה ג'</a></h4><p>ערך המקום, השוואה ועיגול, חיבור וחיסור במאונך ובעיות מילוליות. לוח הכפל, כפל בעשרות, כפל דו-ספרתי, חילוק עם שארית וסדר פעולות. שבר יחידה, חלק מכמות והשוואת שברים. היקף מצולעים, זמן ושעון, יחידות אורך ומשקל ודיאגרמות עמודות.</p></li>
+          <li><h4><a href="../learn/kita-4/">כיתה ד'</a></h4><p>מספרים עד מיליונים: ערך המקום, השוואה ועיגול, סדר פעולות ובעיות מילוליות. כפל במאונך, חילוק ארוך, סימני התחלקות, מחלקים וכפולות. שברים שווים וצמצום, מספרים מעורבים, חיבור וחיסור שברים, חלק מכמות ושברים עשרוניים. שטח והיקף של מלבן וריבוע, זוויות, משולשים, ישרים מקבילים ומאונכים.</p></li>
+          <li><h4><a href="../learn/kita-5/">כיתה ה'</a></h4><p>מכנה משותף, מספרים מעורבים, כפל שברים וחלק מכמות. ערך המקום עד אלפיות, השוואה, חיבור, חיסור, כפל והמרה לשבר. ראשוניים ופריקים, מחלק משותף וכפולה משותפת, סדר פעולות ובעיות מילוליות. שטח והיקף, זוויות במשולש ובמרובע, נפח בקוביות, ממוצע ודיאגרמות.</p></li>
+          <li><h4><a href="../learn/kita-6/">כיתה ו'</a></h4><p>סדר פעולות חשבון, בעיות מילוליות, ממוצע ודיאגרמות. שברים פשוטים ומספרים מעורבים, מספרים עשרוניים וחלק מכמות. אחוז מכמות, מציאת השלם, הנחות והמרה בין שבר, עשרוני ואחוז. שטח והיקף מצולעים, נפח תיבה, מעגל ועיגול והמרת יחידות.</p></li>
+          <li><h4><a href="../learn/kita-7/">כיתה ז'</a></h4><p>חיבור, חיסור, כפל וחילוק של מספרים מכוונים, חזקות ושורש. ביטויים אלגבריים, כינוס איברים, חוק הפילוג ומשוואות. זוויות, סכום זוויות במשולש ובמרובע, פיתגורס, שטח ונפח. שכיחות, שכיחות יחסית והסתברות.</p></li>
+          <li><h4><a href="../learn/kita-8/">כיתה ח'</a></h4><p>שיפוע, משוואת ישר ונקודות חיתוך עם הצירים. אי-שוויונות, מערכות משוואות, משוואות עם מכנים ואחוזים. זוויות בין מקבילים, שווה שוקיים, חפיפה, פיתגורס ודמיון. יחס וקנה מידה, סטטיסטיקה והסתברות.</p></li>
+          <li><h4><a href="../learn/kita-9/">כיתה ט'</a></h4><p>כפל מקוצר, פירוק לגורמים, משוואה ריבועית וחוקי חזקות. קודקוד, חיתוך עם הצירים, הזזות ואי-שוויון ריבועי. מקבילית, מעוין, מלבן, טרפז, משולש ישר-זווית ודמיון. ניסויים דו-שלביים: קוביות, מטבעות ושליפה מקופסה.</p></li>
+          <li><h4><a href="../learn/kita-10/">כיתה י'</a></h4><p>קו ישר, שיפוע, פרבולה ומשוואות ריבועיות. דמיון משולשים, קטע אמצעים ומרובעים. סינוס, קוסינוס וטנגנס במשולש ישר זווית. סדרה חשבונית, סכום סדרה וקריאת נתונים.</p></li>
+          <li><h4><a href="../learn/kita-11/">כיתה י"א</a></h4><p>סדרה חשבונית והנדסית, גדילה ודעיכה ובעיות מילוליות. הסתברות קלאסית, עץ, הסתברות מותנית, ברנולי והתפלגות נורמלית. טריגונומטריה בצורות, משפט הסינוסים והקוסינוסים וגאומטריה אנליטית. נגזרת, משיק, נקודות קיצון, תחומי עלייה וירידה ובעיות קיצון.</p></li>
+          <li><h4><a href="../learn/kita-12/">כיתה י"ב</a></h4><p>פונקציה קדומה, אינטגרל מסוים ושטחים כלואים. גדילה ודעיכה, משוואות מעריכיות, לוגריתמים, נגזרות ואינטגרלים. משוואת המעגל, משיק, חיתוך ישר ומעגל ומרחק נקודה מישר. טריגונומטריה במרחב, וקטורים ומספרים מרוכבים.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section id="grades" aria-labelledby="h-grades">
     <div class="wrap">
       <h2 class="h2" id="h-grades">באיזו כיתה את או אתה?</h2>
@@ -638,7 +704,7 @@ html.js .rv.in{opacity:1;transform:none}
 <footer>
   <div class="wrap foot">
     <span class="logo"><b>Noam</b><i class="x">X</i></span>
-    <span>מוצאים את ה-<span class="ltr">X</span>. שוברים את השיא.</span>
+    <span>לימוד ותרגול מתמטיקה ב-<a class="ltr" href="../">Noam-X.com</a></span>
     <span>בלי עוגיות ובלי מעקב אישי, רק ספירת כניסות אנונימית.</span>
     <nav class="flinks" aria-label="דפי מידע"><a href="../privacy.html">פרטיות להורים</a><a href="../terms.html">תנאי שימוש</a><a href="../accessibility.html">הצהרת נגישות</a></nav>
     <p class="legal">NoamX נמצאת בשלב הרצה (בטא) ומוצעת כמו שהיא. התרגול נבנה לפי תוכנית הלימודים של משרד החינוך, אבל ייתכנו בו טעויות ותקלות, והוא לא מחליף מורה, בית ספר או חומרי לימוד רשמיים. NoamX אינה גוף רשמי של משרד החינוך.</p>

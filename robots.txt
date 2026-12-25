@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /count/
+
+Sitemap: https://noam-x.com/sitemap.xml
