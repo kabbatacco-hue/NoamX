@@ -223,7 +223,23 @@ let bip = null;
 let appInstalled = false;
 try { appInstalled = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; } catch { /* ignore */ }
 addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); bip = e; });
-addEventListener("appinstalled", () => { appInstalled = true; bip = null; dlSay(null, "NoamX הותקנה! האייקון מחכה לכם במסך הבית."); });
+let installCounted = false;
+// ספירה אנונימית של התקנות: טעינת דף הספירה של האפליקציה במסגרת נסתרת (כמו src/lib/count.ts)
+function countInstall() {
+  if (installCounted || window.self !== window.top) return;
+  installCounted = true;
+  try {
+    const f = document.createElement("iframe");
+    f.referrerPolicy = "same-origin";
+    f.src = "../count/install.html";
+    f.title = "";
+    f.tabIndex = -1;
+    f.setAttribute("aria-hidden", "true");
+    f.style.cssText = "position:fixed;bottom:0;left:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none";
+    document.body.appendChild(f);
+  } catch { /* ignore */ }
+}
+addEventListener("appinstalled", () => { countInstall(); appInstalled = true; bip = null; dlSay(null, "NoamX הותקנה! האייקון מחכה לכם במסך הבית."); });
 // עובד הרקע של האפליקציה, כדי שאחרי התקנה מכאן היא תיפתח גם בלי אינטרנט
 try {
   if ("serviceWorker" in navigator && window.self === window.top)
