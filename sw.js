@@ -1,5 +1,5 @@
 // NoamX – עובד רקע לשימוש בלי אינטרנט
-const CACHE = "noamx-v20";
+const CACHE = "noamx-v21";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./fonts/heebo.css", "./icons/icon-192.png", "./icons/icon-512.png"];
 
 self.addEventListener("install", (e) => {
