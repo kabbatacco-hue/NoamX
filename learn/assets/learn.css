@@ -31,6 +31,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 details ol{margin:4px 0;padding-inline-start:24px;color:var(--ink)}details li{margin:6px 0;padding-block:2px}
 .ans{border-radius:12px;background:rgb(0 230 118/.09);border:1px solid rgb(0 230 118/.35);padding:8px 12px}
 .trap{color:var(--muted);font-size:16px}.trap b{color:var(--gold)}
+.fig{max-width:22rem;margin:12px auto 0}.fig svg{display:block;width:100%;height:auto}
 .part{margin-top:16px}
 .list{padding-inline-start:22px;color:var(--muted);margin:6px 0}.list li{margin:4px 0}
 .facts{list-style:none;padding:0;margin:12px 0;display:grid;gap:4px}
