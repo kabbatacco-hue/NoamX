@@ -392,14 +392,14 @@ const RM = matchMedia("(prefers-reduced-motion: reduce)").matches || document.do
       for (let j = i + 1; j < P.length; j++) {
         const b = P[j], dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
         if (d2 < L2) {
-          cx.strokeStyle = `rgba(0,229,255,${(1 - Math.sqrt(d2) / L) * 0.32})`;
+          cx.strokeStyle = `rgba(0,229,255,${(1 - Math.sqrt(d2) / L) * 0.14})`;
           cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke();
         }
       }
       if (ptr) {
         const dx = a.x - ptr.x, dy = a.y - ptr.y, d2 = dx * dx + dy * dy;
         if (d2 < 160 * 160) {
-          cx.strokeStyle = `rgba(255,215,0,${(1 - Math.sqrt(d2) / 160) * 0.55})`;
+          cx.strokeStyle = `rgba(255,215,0,${(1 - Math.sqrt(d2) / 160) * 0.2})`;
           cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(ptr.x, ptr.y); cx.stroke();
         }
       }
@@ -407,8 +407,8 @@ const RM = matchMedia("(prefers-reduced-motion: reduce)").matches || document.do
     cx.textAlign = "center"; cx.textBaseline = "middle";
     cx.font = '700 15px Heebo, sans-serif';
     for (const p of P) {
-      if (p.s) { cx.fillStyle = "rgba(0,229,255,0.5)"; cx.fillText(p.s, p.x, p.y); }
-      else { cx.fillStyle = "rgba(0,229,255,0.7)"; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.283); cx.fill(); }
+      if (p.s) { cx.fillStyle = "rgba(0,229,255,0.15)"; cx.fillText(p.s, p.x, p.y); }
+      else { cx.fillStyle = "rgba(0,229,255,0.2)"; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.283); cx.fill(); }
     }
   }
   function loop() { draw(); raf = on && vis ? requestAnimationFrame(loop) : 0; }
