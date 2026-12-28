@@ -1,9 +1,11 @@
 // NoamX – עובד רקע לשימוש בלי אינטרנט
-const CACHE = "noamx-v28";
+const CACHE = "noamx-v29";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./fonts/heebo.css", "./icons/icon-192.png", "./icons/icon-512.png"];
 // שתי הרשימות מתמלאות ב-scripts/postbuild.mjs. APP: מה שבלעדיו האפליקציה לא נפתחת. MORE: מבחנים, סטטיסטיקה וגופנים
-const APP = ["./_next/static/css/4d7a8689a1c9b23c.css", "./_next/static/css/d98db649d72bf85d.css", "./_next/static/chunks/webpack-77002ff9a43e0041.js", "./_next/static/chunks/4bd1b696-c023c6e3521b1417.js", "./_next/static/chunks/255-10e97c251ad6d290.js", "./_next/static/chunks/main-app-b32d22477c1fdb45.js", "./_next/static/chunks/app/error-ad539d8fc90e5c93.js", "./_next/static/chunks/q-grade9-83915a4cf6339ed1.js", "./_next/static/chunks/q-grade8-b709bb936c0d0d98.js", "./_next/static/chunks/q-grade7-79db1a34e0a522a8.js", "./_next/static/chunks/q-grade6-22ce6c47ae564e37.js", "./_next/static/chunks/q-grade5-495bfb3f6074a35a.js", "./_next/static/chunks/q-grade4-05d575dd83236355.js", "./_next/static/chunks/q-grade3-e7d7f6a349536d9f.js", "./_next/static/chunks/q-grade2-6c0af2d99bfc9e27.js", "./_next/static/chunks/q-grade12-43127a20cc334544.js", "./_next/static/chunks/q-grade11-20bd2eac6be7ad66.js", "./_next/static/chunks/q-grade1-e759288ae5e3cd3f.js", "./_next/static/chunks/d3ac728e-75221fa8d98c5950.js", "./_next/static/chunks/591-dbac0357b174dced.js", "./_next/static/chunks/app/page-32c1a633626b6e5d.js", "./_next/static/chunks/app/global-error-35a0d94bbbae092b.js"];
-const MORE = ["./_next/static/chunks/128.0a123b6ea38f3337.js", "./_next/static/chunks/15.1b27cbb705954caf.js", "./_next/static/chunks/753.db8c94c8b25f592e.js", "./_next/static/chunks/963.4d25e26b7bd0e2f9.js", "./_next/static/media/KaTeX_AMS-Regular.a79f1c31.woff2", "./_next/static/media/KaTeX_Caligraphic-Bold.ec17d132.woff2", "./_next/static/media/KaTeX_Caligraphic-Regular.55fac258.woff2", "./_next/static/media/KaTeX_Fraktur-Bold.d42a5579.woff2", "./_next/static/media/KaTeX_Fraktur-Regular.d3c882a6.woff2", "./_next/static/media/KaTeX_Main-Bold.c3fb5ac2.woff2", "./_next/static/media/KaTeX_Main-BoldItalic.6f2bb1df.woff2", "./_next/static/media/KaTeX_Main-Italic.8916142b.woff2", "./_next/static/media/KaTeX_Main-Regular.0462f03b.woff2", "./_next/static/media/KaTeX_Math-BoldItalic.572d331f.woff2", "./_next/static/media/KaTeX_Math-Italic.f28c23ac.woff2", "./_next/static/media/KaTeX_SansSerif-Bold.8c5b5494.woff2", "./_next/static/media/KaTeX_SansSerif-Italic.3b1e59b3.woff2", "./_next/static/media/KaTeX_SansSerif-Regular.ba21ed5f.woff2", "./_next/static/media/KaTeX_Script-Regular.03e9641d.woff2", "./_next/static/media/KaTeX_Size1-Regular.eae34984.woff2", "./_next/static/media/KaTeX_Size2-Regular.5916a24f.woff2", "./_next/static/media/KaTeX_Size3-Regular.b4230e7e.woff2", "./_next/static/media/KaTeX_Size4-Regular.10d95fd3.woff2", "./_next/static/media/KaTeX_Typewriter-Regular.a8709e36.woff2", "./fonts/heebo-hebrew-400-normal.woff2", "./fonts/heebo-hebrew-500-normal.woff2", "./fonts/heebo-hebrew-600-normal.woff2", "./fonts/heebo-hebrew-700-normal.woff2", "./fonts/heebo-hebrew-800-normal.woff2", "./fonts/heebo-hebrew-900-normal.woff2", "./fonts/heebo-latin-400-normal.woff2", "./fonts/heebo-latin-500-normal.woff2", "./fonts/heebo-latin-600-normal.woff2", "./fonts/heebo-latin-700-normal.woff2", "./fonts/heebo-latin-800-normal.woff2", "./fonts/heebo-latin-900-normal.woff2"];
+const APP = ["./_next/static/css/4d7a8689a1c9b23c.css", "./_next/static/css/b9b6829cfd6a4c09.css", "./_next/static/chunks/webpack-a6c99335e7604ff6.js", "./_next/static/chunks/4bd1b696-c023c6e3521b1417.js", "./_next/static/chunks/255-10e97c251ad6d290.js", "./_next/static/chunks/main-app-7cf29de5636fa9ad.js", "./_next/static/chunks/app/error-5f07bba0ae773da0.js", "./_next/static/chunks/d3ac728e-75221fa8d98c5950.js", "./_next/static/chunks/254-f988b02d9a779e37.js", "./_next/static/chunks/app/page-27ab5652ea97740f.js", "./_next/static/chunks/app/global-error-833cc0087707035c.js"];
+const MORE = ["./_next/static/chunks/128.e52f10e5c50c8b02.js", "./_next/static/chunks/617.5bbe4374eec214e3.js", "./_next/static/chunks/753.19e726c1a08f44bc.js", "./_next/static/chunks/963.11f70ed6aa88a6e8.js", "./_next/static/chunks/995.702c4cc44f43e505.js", "./_next/static/media/KaTeX_AMS-Regular.a79f1c31.woff2", "./_next/static/media/KaTeX_Caligraphic-Bold.ec17d132.woff2", "./_next/static/media/KaTeX_Caligraphic-Regular.55fac258.woff2", "./_next/static/media/KaTeX_Fraktur-Bold.d42a5579.woff2", "./_next/static/media/KaTeX_Fraktur-Regular.d3c882a6.woff2", "./_next/static/media/KaTeX_Main-Bold.c3fb5ac2.woff2", "./_next/static/media/KaTeX_Main-BoldItalic.6f2bb1df.woff2", "./_next/static/media/KaTeX_Main-Italic.8916142b.woff2", "./_next/static/media/KaTeX_Main-Regular.0462f03b.woff2", "./_next/static/media/KaTeX_Math-BoldItalic.572d331f.woff2", "./_next/static/media/KaTeX_Math-Italic.f28c23ac.woff2", "./_next/static/media/KaTeX_SansSerif-Bold.8c5b5494.woff2", "./_next/static/media/KaTeX_SansSerif-Italic.3b1e59b3.woff2", "./_next/static/media/KaTeX_SansSerif-Regular.ba21ed5f.woff2", "./_next/static/media/KaTeX_Script-Regular.03e9641d.woff2", "./_next/static/media/KaTeX_Size1-Regular.eae34984.woff2", "./_next/static/media/KaTeX_Size2-Regular.5916a24f.woff2", "./_next/static/media/KaTeX_Size3-Regular.b4230e7e.woff2", "./_next/static/media/KaTeX_Size4-Regular.10d95fd3.woff2", "./_next/static/media/KaTeX_Typewriter-Regular.a8709e36.woff2", "./fonts/heebo-hebrew-400-normal.woff2", "./fonts/heebo-hebrew-500-normal.woff2", "./fonts/heebo-hebrew-600-normal.woff2", "./fonts/heebo-hebrew-700-normal.woff2", "./fonts/heebo-hebrew-800-normal.woff2", "./fonts/heebo-hebrew-900-normal.woff2", "./fonts/heebo-latin-400-normal.woff2", "./fonts/heebo-latin-500-normal.woff2", "./fonts/heebo-latin-600-normal.woff2", "./fonts/heebo-latin-700-normal.woff2", "./fonts/heebo-latin-800-normal.woff2", "./fonts/heebo-latin-900-normal.woff2"];
+// השאלות: קובץ לכל כיתה (g1 עד g12) ולמסלול של 3 יחידות (u3). שומרים רק את הכיתות שהתלמיד פתח
+const QUESTIONS = {g1: ["./_next/static/chunks/q-g1.56a1f34847a4735f.js"], g10: ["./_next/static/chunks/q-g10.3cc9958746b9c69c.js"], g11: ["./_next/static/chunks/q-g11.0e7e4a419f9cd121.js"], g12: ["./_next/static/chunks/q-g12.0a614fb90b0f6f2c.js"], g2: ["./_next/static/chunks/q-g2.f43b6d62753b03d9.js"], g3: ["./_next/static/chunks/q-g3.d71921f1e4e5b59a.js"], g4: ["./_next/static/chunks/q-g4.71762ebb7e4a3393.js"], g5: ["./_next/static/chunks/q-g5.8981bcd98e824c86.js"], g6: ["./_next/static/chunks/q-g6.d859d3de77b2d336.js"], g7: ["./_next/static/chunks/q-g7.e360783bbe68ded7.js"], g8: ["./_next/static/chunks/q-g8.6ba77d071a57f38f.js"], g9: ["./_next/static/chunks/q-g9.58825ea9abe9796e.js"], u3: ["./_next/static/chunks/q-u3.3e7da9e7ca429a63.js"]};
 
 // בשם של קבצים ב-_next/static יש טביעה של התוכן: אם הקובץ כבר שמור מגרסה קודמת, מעתיקים אותו ולא מורידים שוב
 async function keep(cache, url) {
@@ -11,6 +13,29 @@ async function keep(cache, url) {
   if (old) return cache.put(url, old);
   return cache.add(url);
 }
+
+// הכיתות שכבר שמורות במכשיר. עד גרסה 28 כל הכיתות נשמרו מראש (q-gradeN), ומי שהיו לו כולן ממשיך עם כולן
+async function savedParts() {
+  const parts = new Set();
+  for (const name of (await caches.keys()).filter((k) => k.startsWith("noamx-")))
+    for (const req of await (await caches.open(name)).keys()) {
+      if (/\/q-grade\d+-/.test(req.url)) return Object.keys(QUESTIONS);
+      const m = /\/q-(g\d+|u3)\.[0-9a-f]+\.js$/.exec(new URL(req.url).pathname);
+      if (m) parts.add(m[1]);
+    }
+  return [...parts];
+}
+
+function keepParts(cache, parts) {
+  const files = [...new Set(parts.flatMap((p) => (Object.hasOwn(QUESTIONS, p) ? QUESTIONS[p] : [])))];
+  return Promise.all(files.map(async (u) => (await cache.match(u)) || keep(cache, u).catch(() => {})));
+}
+
+// האפליקציה מודיעה אילו כיתות נטענו (src/lib/questionLoader.ts), והקבצים שלהן נשמרים לשימוש בלי אינטרנט
+self.addEventListener("message", (e) => {
+  const parts = e.data && e.data.keep;
+  if (Array.isArray(parts)) e.waitUntil(caches.open(CACHE).then((c) => keepParts(c, parts)));
+});
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
@@ -21,6 +46,7 @@ self.addEventListener("install", (e) => {
       // אם קובץ מ-APP לא ירד, ההתקנה נכשלת והגרסה הקודמת ממשיכה לעבוד עד הפתיחה הבאה
       await Promise.all(APP.map((u) => keep(c, u)));
       await Promise.all(MORE.map((u) => keep(c, u).catch(() => {})));
+      await keepParts(c, await savedParts());
       await self.skipWaiting();
     })(),
   );

@@ -422,6 +422,7 @@ html.js .rv.in{opacity:1;transform:none}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}html.js .rv{opacity:1;transform:none}}
 /* לימוד מתמטיקה */
+.skip{position:absolute;right:12px;top:-80px;z-index:100;background:var(--gold);color:#0A0F1C;padding:10px 16px;border-radius:12px;font-weight:800}.skip:focus{top:12px}main:focus{outline:none}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .lh{font-size:clamp(21px,4.5vw,26px);font-weight:800;margin-top:36px}
 .learn-steps{margin:14px 0 0;padding-inline-start:26px;display:grid;gap:12px;max-width:46em;color:var(--muted);line-height:1.65}
@@ -438,6 +439,7 @@ html.js .rv.in{opacity:1;transform:none}
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"573f3445696249789cde2e95cdcfb702"}'></script>
 </head>
 <body>
+<a class="skip" href="#top">דילוג לתוכן</a>
 
 <header>
   <div class="beta" id="beta" role="note" aria-label="גרסת הרצה">
@@ -462,13 +464,13 @@ html.js .rv.in{opacity:1;transform:none}
   </nav>
 </header>
 
-<main id="top">
+<main id="top" tabindex="-1">
   <section class="hero" aria-labelledby="h-hero">
     <canvas id="net" aria-hidden="true"></canvas>
     <div class="wrap hero-in">
       <div>
         <h1 id="h-hero">לימוד מתמטיקה מכיתה א' ועד הבגרות</h1>
-        <p class="slogan"><span class="vh">מוצאים את ה-X. שוברים את השיא.</span><span aria-hidden="true"><span data-scr>מוצאים את ה-</span><span class="x ltr glitch glitch-tap" data-t="X" id="bigx">X</span>.<br><span data-scr>שוברים את השיא.</span></span></p>
+        <p class="slogan"><span class="vh">מוצאים את ה-X. שוברים את השיא.</span><span aria-hidden="true"><span>מוצאים את ה-</span><span class="x ltr glitch glitch-tap" data-t="X" id="bigx">X</span>.<br><span>שוברים את השיא.</span></span></p>
         <p class="lead">NoamX היא אפליקציה חינמית בעברית ללימוד ולתרגול מתמטיקה. <strong>שאלות שמתחלפות כל הזמן, הסבר לכל טעות, משחקים ומבחנים</strong>, ומסלול אישי שמכין אותך עד יום המבחן.</p>
         <div class="cta">
           <a class="btn b-brand app-link" href="../" target="_blank" rel="noopener noreferrer"><i data-lucide="play"></i>פתיחת האפליקציה</a>
@@ -679,7 +681,7 @@ html.js .rv.in{opacity:1;transform:none}
         <details><summary>מה קורה כשטועים?</summary><p>NoamX מסבירה למה התשובה שבחרת לא נכונה, מראה את הפתרון שלב אחרי שלב, ויכולה גם להקריא את ההסבר בעברית.</p></details>
         <details><summary>זה עובד בלי אינטרנט?</summary><p>כן, אחרי שמתקינים את האפליקציה במסך הבית ופותחים אותה פעם אחת.</p></details>
         <details><summary>מה עם פרטיות?</summary><p>באפליקציה אין חשבונות ואין שרת: השם, ההתקדמות והנקודות נשמרים רק בטלפון עצמו. באתר אין עוגיות ואין מעקב שמזהה אתכם. אנחנו סופרים כניסות, התקנות, פתיחות וימי תרגול באפליקציה באופן אנונימי בלבד (Cloudflare Web Analytics), והאתר זוכר רק אם השתקתם את הצלילים. כל הפרטים נמצאים ב<a href="../privacy.html" style="color:var(--brand)">דף הפרטיות להורים</a>.</p></details>
-        <details><summary>איך ההורים יודעים מה קורה?</summary><p>במסך הפרופיל יש כרטיס סיכום שבועי, מוכן להעתקה ולשליחה בווטסאפ.</p></details>
+        <details><summary>איך ההורים יודעים מה קורה?</summary><p>במסך הפרופיל יש כרטיס סיכום שבועי, מוכן להעתקה ולשליחה בוואטסאפ.</p></details>
       </div>
     </div>
   </section>

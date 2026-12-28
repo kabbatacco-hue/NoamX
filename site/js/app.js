@@ -427,16 +427,18 @@ function scramble(el) {
   if (RM || el.dataset.done) return;
   el.dataset.done = 1;
   const t = el.textContent;
+  // כ-0.3 שניות בלבד, ורק בכותרות המשנה. הכותרת הראשית מופיעה מיד
   let f = 0;
+  const FRAMES = 7;
   const tick = () => {
+    if (++f > FRAMES) { el.textContent = t; return; }
     let out = "";
-    for (let i = 0; i < t.length; i++) out += t[i] === " " || f > i * 1.6 + 5 ? t[i] : HEB[(Math.random() * HEB.length) | 0];
+    for (let i = 0; i < t.length; i++) out += t[i] === " " || i / t.length < f / FRAMES ? t[i] : HEB[(Math.random() * HEB.length) | 0];
     el.textContent = out;
-    if (f++ < t.length * 1.6 + 6) setTimeout(tick, 40); else el.textContent = t;
+    setTimeout(tick, 40);
   };
   tick();
 }
-document.querySelectorAll("[data-scr]").forEach((el, i) => setTimeout(() => scramble(el), 150 + i * 350));
 
 /* ===== הופעה בגלילה ===== */
 const rvEls = document.querySelectorAll("section:not(.hero) .h2, section:not(.hero) .sub, #feat .card, .step, .chips, .install, .faq details, .final .cta");
