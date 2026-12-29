@@ -1,5 +1,5 @@
 // NoamX – עובד רקע לשימוש בלי אינטרנט
-const CACHE = "noamx-v31";
+const CACHE = "noamx-v32";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./fonts/heebo.css", "./icons/icon-192.png", "./icons/icon-512.png"];
 // שתי הרשימות מתמלאות ב-scripts/postbuild.mjs. APP: מה שבלעדיו האפליקציה לא נפתחת. MORE: מבחנים, סטטיסטיקה וגופנים
 const APP = ["./_next/static/css/4d7a8689a1c9b23c.css", "./_next/static/css/c79a63927c0d7422.css", "./_next/static/chunks/webpack-fc164f817a6e6c34.js", "./_next/static/chunks/4bd1b696-c023c6e3521b1417.js", "./_next/static/chunks/255-10e97c251ad6d290.js", "./_next/static/chunks/main-app-db49d65957cf85e3.js", "./_next/static/chunks/app/error-4c6244f3a26df048.js", "./_next/static/chunks/d3ac728e-75221fa8d98c5950.js", "./_next/static/chunks/112-a34518bd43b715bf.js", "./_next/static/chunks/app/page-4cd70b95da09b294.js", "./_next/static/chunks/app/global-error-7ede2ea8b8079d00.js"];

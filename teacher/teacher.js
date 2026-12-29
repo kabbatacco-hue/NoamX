@@ -361,7 +361,7 @@ function vInvite() {
 const GRADE_OPTS = (g) => LET.slice(1).map((t, i) => `<option value="${i + 1}"${g === i + 1 ? " selected" : ""}>כיתה ${t}</option>`).join("");
 function vNew() {
   const p = V.pending, g = p ? p.g : 8, l = p ? p.l : 4;
-  return `<div class="stage"><div class="wrap inv">${S.classes.length ? `<a class="back" href="#invite">→ חזרה</a>` : ""}<div class="top"><h1 tabindex="-1">כיתה חדשה</h1></div>${p ? `<p class="note" style="margin-bottom:14px">הגיע קישור מ-${bdi(p.n)} עם קוד ${p.code}, ואין בדפדפן הזה כיתה עם הקוד הזה. פותחים אותה כאן, ו${bdi(p.n)} ייכנס אליה מיד.</p>` : ""}<form class="panel" id="newc" style="max-width:480px" novalidate>
+  return `<div class="stage"><div class="wrap inv">${S.classes.length ? `<a class="back" href="#invite">→ חזרה</a>` : ""}<div class="top"><h1 tabindex="-1">כיתה חדשה</h1></div>${p ? `<p class="note" style="margin-bottom:14px">הגיע קישור מ-${bdi(p.n)} עם קוד ${p.code}, ואין בדפדפן הזה כיתה עם הקוד הזה. פותחים אותה כאן, ו-${bdi(p.n)} ייכנס אליה מיד.</p>` : ""}<form class="panel" id="newc" style="max-width:480px" novalidate>
  <label class="f">שם הכיתה<input id="nname" maxlength="14" autocomplete="off" placeholder="למשל: ט'1"></label>
  <label class="f">שם בית הספר (לא חובה)<input id="nschool" maxlength="30" autocomplete="off" placeholder="למשל: אורט חיפה" value="${esc((S.classes[S.classes.length - 1] || {}).school || "")}"></label>
  <label class="f">שכבה<select id="ngrade">${GRADE_OPTS(g)}</select></label>
@@ -481,7 +481,7 @@ app.addEventListener("submit", (e) => {
   const p = V.pending, code = p && !S.classes.some((c) => c.code === p.code) ? p.code : newCode();
   const c = { id: rid(8), name: n, school: cleanText(($("nschool") || {}).value, 30), g: +$("ngrade").value, lvl: +($("nlvl").value || 4), code, made: T0() };
   S.classes.push(c); S.cur = c.id;
-  if (p) { p.code = code; addKid(c, p); V.pending = null; save(); go(`student-${c.id}-${p.i}`); toast(`כיתה ${n} נפתחה, ו${p.n} בתוכה`); }
+  if (p) { p.code = code; addKid(c, p); V.pending = null; save(); go(`student-${c.id}-${p.i}`); toast(`כיתה ${n} נפתחה, ו-${p.n} בתוכה`); }
   else { save(); go("invite"); toast(`כיתה ${n} נפתחה. עכשיו שולחים את ההודעה לתלמידים`); }
 });
 let rw = innerWidth; addEventListener("resize", () => { if (innerWidth !== rw) { rw = innerWidth; photo(); drawMap(); } });
