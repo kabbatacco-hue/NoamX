@@ -171,6 +171,8 @@ label.f{display:block;font-size:14px;color:var(--muted);margin-bottom:12px}label
 .inv{padding-bottom:30px}
 #toast{position:fixed;z-index:40;left:16px;right:16px;bottom:84px;max-width:440px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:18px;padding:10px 16px;font-weight:700;display:flex;align-items:center;gap:12px;box-shadow:0 12px 40px rgba(0,0,0,.5)}
 #toast span{flex:1}#toast button{border:0;background:var(--bg);color:var(--ink);border-radius:12px;min-height:44px;padding:0 14px;font-weight:700}
+/* בטלפון: כפתור הנגישות מעל הסרגל התחתון, ולא על "הצטרפות" */
+@media(max-width:819.9px){.nx-a11y-btn{bottom:76px}.nx-a11y-panel{bottom:134px;max-height:calc(100vh - 160px)}#toast{left:72px}}
 @media(min-width:820px){
  body{padding-bottom:48px}
  nav{position:static;border:0;gap:4px;padding:0;background:none}
